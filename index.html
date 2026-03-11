@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoveNext - The smarter way to start your next chapter</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,700&family=Poppins:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS Script -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JS Animation Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Configure Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#4F46E5',  // Indigo
+              accent: '#22C55E',   // Green
+              bg: '#0F172A',       // Slate 900
+              bgLight: '#1E293B',  // Slate 800
+              text: '#F9FAFB',     // Gray 50
+            }
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            playfair: ['Playfair Display', 'serif'],
+          },
+          backgroundImage: {
+            'hero-gradient': 'linear-gradient(135deg, #4F46E5 0%, #6366F1 40%, #22C55E 100%)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer utilities {
+        .glassmorphism {
+          @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+        }
+        .glass-nav {
+          @apply bg-[#0F172A]/80 backdrop-blur-lg border-b border-white/10;
+        }
+        .text-gradient {
+          @apply bg-clip-text text-transparent bg-gradient-to-r;
+        }
+      }
+
+      body {
+        @apply bg-brand-bg text-brand-text font-inter antialiased overflow-x-hidden;
+      }
+      ::selection {
+        @apply bg-brand-accent/30 text-white;
+      }
+
+      @keyframes shimmer {
+        100% { transform: translateX(100%); }
+      }
+      .animate-shimmer {
+        animation: shimmer 2s infinite;
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+</head>
+
+<body class="relative min-h-screen">
+
+  <!-- GLOBAL NOISE TEXTURE -->
+  <div class="fixed inset-0 z-[-1] pointer-events-none opacity-[0.15] mix-blend-overlay"
+    style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');">
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5 lg:py-8">
+    <div class="max-w-7xl mx-auto px-6 md:px-20 flex items-center justify-between">
+      <div class="flex items-center gap-2 z-50 relative">
+        <div
+          class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center shadow-lg shadow-brand-accent/20">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <span class="font-poppins font-bold text-xl tracking-tight">MoveNext</span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#home" class="text-sm font-medium text-white/80 hover:text-white transition-all">Home</a>
+        <a href="#how" class="text-sm font-medium text-white/80 hover:text-white transition-all">How it Works</a>
+        <a href="#cities" class="text-sm font-medium text-white/80 hover:text-white transition-all">Cities</a>
+        <a href="#testimonials" class="text-sm font-medium text-white/80 hover:text-white transition-all">Reviews</a>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-6">
+        <button class="text-sm font-medium text-white/90 hover:text-white transition-colors">Log In</button>
+        <button
+          class="flex items-center gap-2 bg-brand-accent hover:bg-green-400 text-white px-5 py-2.5 rounded-full font-medium text-sm transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(34,197,94,0.4)]">
+          Start Your Move
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative pt-40 lg:pt-32 pb-20 min-h-[90vh] flex flex-col justify-center overflow-hidden">
+    <!-- Hero Background Effects -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <div class="absolute inset-0 bg-hero-gradient opacity-10"></div>
+      <div
+        class="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] rounded-full bg-brand-primary/30 blur-[120px] mix-blend-screen">
+      </div>
+      <div
+        class="absolute bottom-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-brand-accent/20 blur-[150px] mix-blend-screen">
+      </div>
+      <div
+        class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_10%,transparent_100%)]">
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-20 relative z-10 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <!-- Hero Left -->
+        <div class="flex flex-col items-start max-w-2xl">
+          <div class="hero-anim opacity-0 flex items-center gap-2 glassmorphism px-4 py-2 rounded-full mb-8">
+            <span
+              class="w-2 h-2 rounded-full bg-brand-accent animate-[pulse_2s_cubic-bezier(0.4,0,0.6,1)_infinite]"></span>
+            <span class="text-xs sm:text-sm font-medium text-white/90">Built for students moving to a new city</span>
+          </div>
+
+          <h1
+            class="hero-anim opacity-0 font-poppins font-black text-[clamp(36px,7vw,88px)] leading-[1.05] tracking-tight mb-6 text-white drop-shadow-lg">
+            <span class="block text-white/90">New city.</span>
+            <span class="block">New campus.</span>
+            <span class="block text-[clamp(28px,4vw,48px)] font-bold mt-2 leading-tight">
+              Figure out your whole city before your first lecture — <br class="hidden md:block" /> <span
+                class="text-brand-accent font-black italic font-playfair pr-4 drop-shadow-[0_0_20px_rgba(34,197,94,0.4)]">zero
+                chaos.</span>
+            </span>
+          </h1>
+
+          <p
+            class="hero-anim opacity-0 font-inter text-base sm:text-lg text-white/70 max-w-[540px] leading-relaxed mb-10 font-light mix-blend-screen">
+            MoveNext helps students find housing, roommates, safe neighborhoods, and survival tips before they even step
+            into their new city. No endless searching. No rental scams.
+          </p>
+
+          <div class="hero-anim opacity-0 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <button
+              class="flex items-center justify-center gap-2 bg-brand-accent hover:bg-green-400 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] shadow-[0_0_30px_rgba(34,197,94,0.4)] hover:shadow-[0_0_40px_rgba(34,197,94,0.6)]">
+              Plan Your Move
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right (Illustration) -->
+        <div
+          class="hero-anim opacity-0 relative flex items-center justify-center h-[500px] lg:h-[600px] w-full mt-10 lg:mt-0">
+          <!-- Central Card -->
+          <div
+            class="absolute w-[280px] sm:w-[340px] h-[400px] sm:h-[480px] glassmorphism rounded-[2rem] z-10 border border-white/20 p-6 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform lg:rotate-2 hover:rotate-0 transition-transform duration-700 ease-out overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/20 via-transparent to-brand-accent/10">
+            </div>
+            <div class="relative z-20 flex justify-between items-start">
+              <div class="w-12 h-12 rounded-2xl glassmorphism flex items-center justify-center shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div
+                class="px-3 py-1.5 rounded-full bg-brand-accent/20 backdrop-blur-md text-brand-accent text-xs font-bold border border-brand-accent/30 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
+                Matches Found</div>
+            </div>
+            <div class="relative z-20 flex-1 flex flex-col justify-center gap-5 my-6">
+              <div class="h-4 w-3/4 rounded-full bg-white/10 overflow-hidden relative">
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent w-[200%] animate-shimmer">
+                </div>
+              </div>
+              <div class="h-4 w-1/2 rounded-full bg-white/10"></div>
+              <div class="h-4 w-5/6 rounded-full bg-white/10"></div>
+            </div>
+            <div
+              class="relative z-20 glassmorphism p-4 rounded-2xl flex items-center gap-4 border border-white/10 shadow-lg">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-brand-primary shadow-inner"></div>
+              <div>
+                <div class="text-sm font-bold text-white tracking-wide">Sarah M.</div>
+                <div class="text-xs text-white/60 font-medium">Looking for roommate</div>
+              </div>
+            </div>
+          </div>
+          <!-- Floating Orbs/Elements -->
+          <div
+            class="hidden sm:flex absolute -left-4 lg:-left-10 top-16 w-32 h-32 glassmorphism rounded-3xl z-20 items-center justify-center transform -rotate-12 shadow-2xl border border-white/10 animate-[bounce_6s_ease-in-out_infinite]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+              stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div
+            class="hidden sm:flex absolute -right-2 lg:-right-5 bottom-20 w-44 h-28 glassmorphism rounded-2xl z-20 flex-col items-start justify-center px-6 transform rotate-6 shadow-2xl border border-brand-accent/30 animate-[bounce_7s_ease-in-out_infinite_reverse]">
+            <div class="relative flex items-center gap-2 mb-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-accent shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
+              <span class="text-xs font-bold text-white/90 uppercase tracking-wider">Verified</span>
+            </div>
+            <div class="relative text-xl font-bold text-white">120+ Listings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Strip -->
+      <div class="hero-anim opacity-0 mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-10">
+        <div class="glassmorphism p-7 rounded-3xl">
+          <div
+            class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <h3 class="font-poppins font-bold text-lg mb-2 text-white">Student Housing</h3>
+          <p class="text-white/60 text-sm">Verified shared flats filtered by distance.</p>
+        </div>
+        <div class="glassmorphism p-7 rounded-3xl">
+          <div
+            class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h3 class="font-poppins font-bold text-lg mb-2 text-white">Roommate Match</h3>
+          <p class="text-white/60 text-sm">Connect with locals in your same city.</p>
+        </div>
+        <div class="glassmorphism p-7 rounded-3xl">
+          <div
+            class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </div>
+          <h3 class="font-poppins font-bold text-lg mb-2 text-white">Survival Guides</h3>
+          <p class="text-white/60 text-sm">Insider transport and library hotspots.</p>
+        </div>
+        <div class="glassmorphism p-7 rounded-3xl">
+          <div
+            class="w-12 h-12 rounded-2xl bg-brand-accent/20 border border-brand-accent/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+            </svg>
+          </div>
+          <h3 class="font-poppins font-bold text-lg mb-2 text-white">Budget Living</h3>
+          <p class="text-white/60 text-sm">Best food spots and student discounts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HOW IT WORKS SECTION -->
+  <section id="how" class="py-24 relative z-10 bg-brand-bgLight/30 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-20">
+      <div class="text-center mb-20 scroll-fade">
+        <h2 class="font-poppins font-bold text-4xl md:text-5xl text-white mb-4">The Smarter Way to Move</h2>
+        <p class="text-white/60 max-w-2xl mx-auto text-lg">Leave the stress behind. We've streamlined the entire
+          relocation process into three simple phases.</p>
+      </div>
+
+      <!-- Steps Z-Pattern -->
+      <div class="space-y-24">
+        <!-- Step 1 -->
+        <div class="grid md:grid-cols-2 gap-12 items-center scroll-fade">
+          <div
+            class="order-2 md:order-1 relative h-64 sm:h-80 glassmorphism rounded-3xl border border-indigo-500/30 overflow-hidden group">
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent group-hover:from-indigo-500/20 transition-all duration-500">
+            </div>
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-indigo-500/20 blur-3xl rounded-full">
+            </div>
+            <div class="relative z-10 flex flex-col items-center justify-center h-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none"
+                stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+            </div>
+          </div>
+          <div class="order-1 md:order-2">
+            <div
+              class="w-12 h-12 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xl mb-6">
+              1</div>
+            <h3 class="font-poppins text-3xl font-bold text-white mb-4">Match your vibe</h3>
+            <p class="text-white/70 text-lg leading-relaxed">Input your university campus, monthly budget, and lifestyle
+              preferences. Our algorithm filters out the noise and curates the perfect, student-friendly neighborhoods
+              tailored exactly to you.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="grid md:grid-cols-2 gap-12 items-center scroll-fade">
+          <div>
+            <div
+              class="w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xl mb-6">
+              2</div>
+            <h3 class="font-poppins text-3xl font-bold text-white mb-4">Lock in housing safely</h3>
+            <p class="text-white/70 text-lg leading-relaxed">No scammers allowed. Browse exclusively verified listings,
+              read authentic reviews from previous students, and instantly connect with potential roommates moving to
+              the exact same area.</p>
+          </div>
+          <div
+            class="relative h-64 sm:h-80 glassmorphism rounded-3xl border border-purple-500/30 overflow-hidden group">
+            <div
+              class="absolute inset-0 bg-gradient-to-bl from-purple-500/10 to-transparent group-hover:from-purple-500/20 transition-all duration-500">
+            </div>
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-purple-500/20 blur-3xl rounded-full">
+            </div>
+            <div class="relative z-10 flex flex-col items-center justify-center h-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none"
+                stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="grid md:grid-cols-2 gap-12 items-center scroll-fade">
+          <div
+            class="order-2 md:order-1 relative h-64 sm:h-80 glassmorphism rounded-3xl border border-brand-accent/30 overflow-hidden group">
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-brand-accent/10 to-transparent group-hover:from-brand-accent/20 transition-all duration-500">
+            </div>
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-brand-accent/20 blur-3xl rounded-full">
+            </div>
+            <div class="relative z-10 flex flex-col items-center justify-center h-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none"
+                stroke="#22C55E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+                <path d="M8 14h.01" />
+                <path d="M12 14h.01" />
+                <path d="M16 14h.01" />
+                <path d="M8 18h.01" />
+                <path d="M12 18h.01" />
+                <path d="M16 18h.01" />
+              </svg>
+            </div>
+          </div>
+          <div class="order-1 md:order-2">
+            <div
+              class="w-12 h-12 rounded-full bg-brand-accent/20 text-brand-accent flex items-center justify-center font-bold text-xl mb-6">
+              3</div>
+            <h3 class="font-poppins text-3xl font-bold text-white mb-4">Arrive like a local</h3>
+            <p class="text-white/70 text-lg leading-relaxed">Before you even land, get instant access to public
+              transport maps offline, curated grocery lists for cheap eats, and campus survival cheatsheets written by
+              seniors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. POPULAR STUDENT CITIES (Grid) -->
+  <section id="cities" class="py-24 relative z-10 overflow-hidden">
+    <!-- Background Flare -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[80%] bg-brand-primary/10 blur-[150px] rounded-[100%] pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 scroll-fade">
+        <div class="max-w-xl">
+          <h2 class="font-poppins font-bold text-4xl text-white mb-4">Top Hubs Right Now</h2>
+          <p class="text-white/60 text-lg">Thousands of students are packing their bags for these verified student
+            havens.</p>
+        </div>
+        <button
+          class="mt-6 md:mt-0 text-brand-accent font-medium hover:text-green-400 transition-colors flex items-center gap-2">
+          View all 150+ cities <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-6 auto-rows-[240px]">
+
+        <!-- City 1 (Large) -->
+        <div class="group relative md:col-span-6 lg:col-span-8 rounded-3xl overflow-hidden scroll-fade">
+          <div class="absolute inset-0 bg-gradient-to-br from-blue-600/80 to-indigo-900/90 z-10"></div>
+          <div
+            class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:1rem_1rem] z-10">
+          </div>
+          <div class="relative z-20 h-full p-8 flex flex-col justify-end">
+            <div class="absolute top-6 right-6 p-3 glassmorphism rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 16 6-12 6 12" />
+                <path d="M8 12h8" />
+              </svg>
+            </div>
+            <h3 class="font-poppins font-bold text-3xl text-white mb-2 group-hover:-translate-y-1 transition-transform">
+              London, UK</h3>
+            <div class="flex items-center gap-4 text-white/80 text-sm font-medium">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-brand-accent"></span> 5,200+
+                Students</span>
+              <span>•</span>
+              <span>340 Verified Listings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- City 2 (Square) -->
+        <div class="group relative md:col-span-3 lg:col-span-4 rounded-3xl overflow-hidden scroll-fade">
+          <div class="absolute inset-0 bg-gradient-to-bl from-orange-500/80 to-red-800/90 z-10"></div>
+          <div class="relative z-20 h-full p-8 flex flex-col justify-end">
+            <div class="absolute top-6 right-6 p-3 glassmorphism rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <h3 class="font-poppins font-bold text-2xl text-white mb-2 group-hover:-translate-y-1 transition-transform">
+              New York, USA</h3>
+            <div class="flex items-center gap-2 text-white/80 text-xs font-medium">
+              <span>4,100+ Students</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- City 3 (Square) -->
+        <div class="group relative md:col-span-3 lg:col-span-4 rounded-3xl overflow-hidden scroll-fade">
+          <div class="absolute inset-0 bg-gradient-to-tr from-emerald-600/80 to-teal-900/90 z-10"></div>
+          <div class="relative z-20 h-full p-8 flex flex-col justify-end">
+            <div class="absolute top-6 right-6 p-3 glassmorphism rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 14 4-4" />
+                <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+              </svg>
+            </div>
+            <h3 class="font-poppins font-bold text-2xl text-white mb-2 group-hover:-translate-y-1 transition-transform">
+              Melbourne, AU</h3>
+            <div class="flex items-center gap-2 text-white/80 text-xs font-medium">
+              <span>2,800+ Students</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- City 4 (Rectangle) -->
+        <div class="group relative md:col-span-6 lg:col-span-8 rounded-3xl overflow-hidden scroll-fade">
+          <div class="absolute inset-0 bg-gradient-to-r from-purple-700/80 to-indigo-900/90 z-10"></div>
+          <div class="relative z-20 h-full p-8 flex flex-col justify-end">
+            <div class="absolute top-6 right-6 p-3 glassmorphism rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3 class="font-poppins font-bold text-3xl text-white mb-2 group-hover:-translate-y-1 transition-transform">
+              Berlin, GER</h3>
+            <div class="flex items-center gap-4 text-white/80 text-sm font-medium">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-brand-accent"></span> 3,900+
+                Students</span>
+              <span>•</span>
+              <span>210 Verified Listings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TESTIMONIALS SECTION -->
+  <section id="testimonials" class="py-24 relative z-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-20">
+      <div class="text-center mb-16 scroll-fade">
+        <h2 class="font-poppins font-bold text-4xl text-white mb-4">Don't just take our word for it.</h2>
+        <p class="text-white/60 text-lg">Hear from students who survived the move with zero chaos.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div
+          class="glassmorphism p-8 rounded-3xl border border-white/10 hover:border-brand-primary/50 transition-colors scroll-fade">
+          <div class="flex text-brand-accent mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <p class="text-white/80 font-inter mb-8 leading-relaxed">"Honestly a lifesaver. I was terrified of renting an
+            apartment in a city I'd never visited. MoveNext let me verify the landlord and actually talk to other
+            students in the building before signing."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-orange-400"></div>
+            <div>
+              <div class="text-white font-semibold text-sm">Elena R.</div>
+              <div class="text-white/50 text-xs">Moved to New York, Fall '25</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div
+          class="glassmorphism p-8 rounded-3xl border border-white/10 hover:border-brand-primary/50 transition-colors scroll-fade">
+          <div class="flex text-brand-accent mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <p class="text-white/80 font-inter mb-8 leading-relaxed">"The roommate matching is like magic. I found a guy
+            who studies the same course, has the same sleep schedule, and even agreed to split the cost of a coffee
+            machine. 10/10."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-teal-400"></div>
+            <div>
+              <div class="text-white font-semibold text-sm">Marcus J.</div>
+              <div class="text-white/50 text-xs">Moved to London, Spring '26</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div
+          class="glassmorphism p-8 rounded-3xl border border-white/10 hover:border-brand-primary/50 transition-colors scroll-fade">
+          <div class="flex text-brand-accent mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              stroke="none">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <p class="text-white/80 font-inter mb-8 leading-relaxed">"The survival guides are actual gold. I didn't know
+            you needed a special transit card for the trains. I had it ordered to my apartment before I even arrived
+            thanks to MoveNext."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-400"></div>
+            <div>
+              <div class="text-white font-semibold text-sm">Amira K.</div>
+              <div class="text-white/50 text-xs">Moved to Berlin, Fall '25</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FINAL CTA & FOOTER -->
+  <section class="relative z-10 pt-24 pb-10 overflow-hidden border-t border-white/5">
+    <!-- Giant Radial Glow -->
+    <div
+      class="absolute bottom-[-50%] left-1/2 -translate-x-1/2 w-[80vw] h-[500px] bg-brand-primary/20 blur-[120px] rounded-[100%] pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 text-center mb-32 scroll-fade">
+      <h2 class="font-poppins font-black text-5xl md:text-7xl text-white mb-8 tracking-tight">Ready to stop stressing
+        and <span class="text-brand-accent italic font-playfair font-black">start packing?</span></h2>
+      <button
+        class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-brand-bg px-10 py-5 rounded-full font-bold text-lg transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+        Create Your Free Account
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 md:px-20 border-t border-white/10 pt-10">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <!-- Logo -->
+        <div class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all opacity-80 hover:opacity-100">
+          <div
+            class="w-6 h-6 rounded bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <span class="font-poppins font-bold text-lg">MoveNext</span>
+        </div>
+
+        <!-- Links -->
+        <div class="flex items-center gap-6 text-sm text-white/50 font-medium">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Contact</a>
+        </div>
+
+        <!-- Socials -->
+        <div class="flex items-center gap-4 text-white/50">
+          <a href="#" class="hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+              height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg></a>
+          <a href="#" class="hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+              height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg></a>
+          <a href="#" class="hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+              height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+            </svg></a>
+        </div>
+      </div>
+      <div class="text-center text-white/30 text-xs mt-8 pb-4">
+        &copy; 2026 MoveNext Inc. Built for students, by students.
+      </div>
+    </footer>
+  </section>
+
+  <!-- Scroll and Animation Script -->
+  <script>
+    // Register ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 20) {
+        nav.classList.add('glass-nav', 'py-4');
+        nav.classList.remove('bg-transparent', 'py-5', 'lg:py-8');
+      } else {
+        nav.classList.remove('glass-nav', 'py-4');
+        nav.classList.add('bg-transparent', 'py-5', 'lg:py-8');
+      }
+    });
+
+    window.onload = () => {
+      // Initial Hero Animation
+      gsap.to('.hero-anim', {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.1
+      });
+
+      // Scroll Animations for all other sections
+      const scrollElements = gsap.utils.toArray('.scroll-fade');
+      scrollElements.forEach(el => {
+        gsap.fromTo(el,
+          { y: 50, opacity: 0 },
+          {
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse'
+            },
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power3.out'
+          }
+        );
+      });
+    };
+  </script>
+</body>
+
+</html>
